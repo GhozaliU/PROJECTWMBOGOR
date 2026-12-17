@@ -214,22 +214,116 @@ function popup(title,fields,url,group,id){
  let displayFields=group==='property'?fields.map(x=>x[0]==='Catatan'?[x[0],getPropertyNotes(id,x[1])]:x):fields;
  let body=displayFields.filter(x=>x[1]!==''&&x[1]!==null&&x[1]!==undefined).map(x=>`<div><b>${esc(x[0])}:</b> ${esc(x[1])}</div>`).join('');
  let notesUI=group==='property'?`<section class="property-notes-tools"><label>Catatan</label><textarea class="property-notes-input" placeholder="Tambah catatan singkat...">${esc(getPropertyNotes(id,fields.find(x=>x[0]==='Catatan')?.[1]||''))}</textarea><div class="notes-actions"><button type="button" class="property-notes-save">Simpan catatan</button></div><small class="property-notes-status">Tersimpan otomatis di browser ini.</small></section>`:'';
- let photoUI=group==='property'?`<section class="photo-manager" data-property-id="${esc(id)}"><div class="photo-head"><b>Foto properti</b><span class="photo-count">0 foto</span></div><img class="photo-hero" alt="Foto properti" hidden><div class="photo-gallery"></div><label class="photo-upload">＋ Tambah foto<input class="property-photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><small class="photo-status">Foto tersimpan di browser/perangkat ini.</small></section>`:'';
+ let photoUI=group==='property'?`<section class="photo-manager" data-property-id="${esc(id)}"><div class="photo-head"><b>Foto properti</b><span class="photo-count">0 foto</span></div><img class="photo-hero" alt="Foto properti" hidden><div class="photo-gallery"></div><label class="photo-upload">＋ Tambah foto<input class="property-photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><small class="photo-status">Foto dari GitHub tampil untuk semua pengunjung; upload tambahan tersimpan di browser ini.</small></section>`:'';
  let colorUI=group==='property'?`<section class="property-color-tools"><label>Warna marker <input class="property-color-input" type="color" value="${getPropertyColor(id)}"><button type="button" class="property-color-reset">Reset</button></label><small>Perubahan tersimpan otomatis di browser ini.</small></section>`:'';
  return `<div class="popup"><h4>${esc(title)}</h4>${body}${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Buka tautan ↗</a>`:''}${colorUI}${notesUI}${photoUI}</div>`
 }
 
 // Foto properti disimpan lokal di IndexedDB browser/perangkat ini.
 const PHOTO_DB='wmc_bogor_property_photos_v2',PHOTO_STORE='photos';
+// Foto publik di GitHub: nama file angka dipasangkan langsung dengan ID properti.
+const REPO_PROPERTY_PHOTOS = {
+  "8": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/8%20(2).jpg",
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/8.jpg"
+  ],
+  "9": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/9.jpg"
+  ],
+  "10": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/10.jpg"
+  ],
+  "12": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/12.jpg"
+  ],
+  "13": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/13.jpg"
+  ],
+  "14": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/14.jpg"
+  ],
+  "16": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/16.jpg"
+  ],
+  "17": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/17.jpg"
+  ],
+  "19": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/19.jpg"
+  ],
+  "20": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/20.jpg"
+  ],
+  "21": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/21.jpg"
+  ],
+  "22": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/22.jpg"
+  ],
+  "23": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/23.jpg"
+  ],
+  "24": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/24.jpg"
+  ],
+  "25": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/25.jpg"
+  ],
+  "26": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/26.jpg"
+  ],
+  "27": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/27.jpg"
+  ],
+  "28": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/28.jpg"
+  ],
+  "29": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/29.jpg"
+  ],
+  "30": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/30.jpg"
+  ],
+  "33": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/33.jpg"
+  ],
+  "34": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/34.jpg"
+  ],
+  "35": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/35.jpg"
+  ],
+  "36": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/36.jpg"
+  ],
+  "41": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/41.jpg"
+  ],
+  "48": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/48.jpg"
+  ],
+  "49": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/49.jpg"
+  ],
+  "50": [
+    "https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/50.jpg"
+  ]
+};
 function openPhotoDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(PHOTO_DB,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(PHOTO_STORE)){const store=db.createObjectStore(PHOTO_STORE,{keyPath:'key'});store.createIndex('propertyId','propertyId',{unique:false})}};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function getPropertyPhotos(id){const db=await openPhotoDB();return new Promise((resolve,reject)=>{const tx=db.transaction(PHOTO_STORE,'readonly'),req=tx.objectStore(PHOTO_STORE).index('propertyId').getAll(String(id));req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close()})}
 async function savePropertyPhotos(id,files){const db=await openPhotoDB();return new Promise((resolve,reject)=>{const tx=db.transaction(PHOTO_STORE,'readwrite'),store=tx.objectStore(PHOTO_STORE);for(const file of files){store.put({key:String(id)+'-'+Date.now()+'-'+Math.random().toString(36).slice(2),propertyId:String(id),name:file.name,blob:file})}tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}
 async function refreshPropertyGallery(section){
- const id=section.dataset.propertyId,gallery=section.querySelector('.photo-gallery'),count=section.querySelector('.photo-count'),hero=section.querySelector('.photo-hero');
- gallery.innerHTML='';const photos=await getPropertyPhotos(id);count.textContent=photos.length+' foto';
- if(!photos.length){hero.hidden=true;hero.removeAttribute('src');gallery.innerHTML='<small>Belum ada foto.</small>';return}
- let activeUrl=null;const show=(photo,card)=>{if(activeUrl)URL.revokeObjectURL(activeUrl);activeUrl=URL.createObjectURL(photo.blob);hero.src=activeUrl;hero.alt=photo.name||'Foto properti';hero.hidden=false;gallery.querySelectorAll('.photo-card').forEach(x=>x.classList.remove('active'));card?.classList.add('active')};
- photos.forEach((photo,i)=>{const card=document.createElement('div');card.className='photo-card';const img=document.createElement('img');img.src=URL.createObjectURL(photo.blob);img.alt=photo.name||'Foto properti';img.loading='lazy';img.addEventListener('click',()=>show(photo,card));card.append(img);gallery.append(card);if(i===0)show(photo,card)});
+ const id=String(section.dataset.propertyId),gallery=section.querySelector('.photo-gallery'),count=section.querySelector('.photo-count'),hero=section.querySelector('.photo-hero');
+ gallery.innerHTML='';
+ const remotePhotos=(REPO_PROPERTY_PHOTOS[id]||[]).map((url,i)=>({url,name:'Foto properti ID '+id+' ('+(i+1)+')'}));
+ const localPhotos=await getPropertyPhotos(id).catch(()=>[]);
+ const photos=[...remotePhotos,...localPhotos];
+ count.textContent=photos.length+' foto';
+ if(!photos.length){hero.hidden=true;hero.removeAttribute('src');gallery.innerHTML='<small>Belum ada foto untuk ID properti ini.</small>';return}
+ let activeUrl=null;
+ const photoSrc=photo=>{if(photo.url)return photo.url;if(photo.blob)return URL.createObjectURL(photo.blob);return ''};
+ const show=(photo,card)=>{if(activeUrl){URL.revokeObjectURL(activeUrl);activeUrl=null}const src=photoSrc(photo);if(!photo.url)activeUrl=src;hero.src=src;hero.alt=photo.name||'Foto properti';hero.hidden=false;gallery.querySelectorAll('.photo-card').forEach(x=>x.classList.remove('active'));card?.classList.add('active')};
+ photos.forEach((photo,i)=>{const card=document.createElement('div');card.className='photo-card';const img=document.createElement('img');img.src=photoSrc(photo);img.alt=photo.name||'Foto properti';img.loading='lazy';img.addEventListener('click',()=>show(photo,card));card.append(img);gallery.append(card);if(i===0)show(photo,card)});
 }
 
 function addPoint(group,id,title,lat,lon,fields,url){
