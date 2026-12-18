@@ -150,17 +150,19 @@ html, body { height:100%; overflow:hidden !important; }
 <label class="layer"><input type="checkbox" id="showProperty" checked><span class="legend-property-marker"></span>Properti (45)</label>
 <div class="layer legend-static"><span class="legend-property-marker potential"></span>Properti potensial (5)</div>
 <div class="layer-group-title">TENIS</div>
-<label class="layer"><input type="checkbox" id="showTennisCourt"><span class="legend-icon legend-tennis">●</span>Tennis Court</label>
-<label class="layer"><input type="checkbox" id="showTennisVenue"><span class="legend-icon legend-tennis">◆</span>Tennis Venue</label>
+<label class="layer"><input type="checkbox" id="showTennisCourt"><i class="swatch" style="background:#16a34a"></i>Tennis Court</label>
+<label class="layer"><input type="checkbox" id="showTennisVenue"><i class="swatch" style="background:#0f766e"></i>Tennis Venue</label>
+<label class="layer"><input type="checkbox" id="showBadmintonCourt"><i class="swatch" style="background:#0891b2"></i>Badminton</label>
 <div class="layer-group-title">GYM & FITNESS</div>
-<label class="layer"><input type="checkbox" id="showGymCommercial"><span class="legend-icon legend-gym">●</span>Commercial Gym</label>
-<label class="layer"><input type="checkbox" id="showGymTraining"><span class="legend-icon legend-gym">◆</span>Specialized Training</label>
-<label class="layer"><input type="checkbox" id="showGymStudio"><span class="legend-icon legend-gym">●</span>Fitness Studio</label>
-<label class="layer"><input type="checkbox" id="showGymClimbing"><span class="legend-icon legend-gym">◆</span>Climbing Gym</label>
-<label class="layer"><input type="checkbox" id="showGymSports"><span class="legend-icon legend-gym">●</span>Sports Club / Complex</label>
+<label class="layer"><input type="checkbox" id="showGymCommercial"><i class="swatch" style="background:#7c3aed"></i>Commercial Gym</label>
+<label class="layer"><input type="checkbox" id="showGymTraining"><i class="swatch" style="background:#ea580c"></i>Specialized Training</label>
+<label class="layer"><input type="checkbox" id="showGymCombat"><i class="swatch" style="background:#dc2626"></i>Combat Gym / Boxing</label>
+<label class="layer"><input type="checkbox" id="showGymStudio"><i class="swatch" style="background:#db2777"></i>Fitness Studio</label>
+<label class="layer"><input type="checkbox" id="showGymClimbing"><i class="swatch" style="background:#0e7490"></i>Climbing Gym</label>
+<label class="layer"><input type="checkbox" id="showGymSports"><i class="swatch" style="background:#d97706"></i>Sports Complex / Stadium</label>
 <div class="layer-group-title">PADEL</div>
-<label class="layer"><input type="checkbox" id="showPadelCourt"><span class="legend-icon legend-padel">●</span>Padel Court</label>
-<label class="layer"><input type="checkbox" id="showPadelVenue"><span class="legend-icon legend-padel">◆</span>Padel Venue</label>
+<label class="layer"><input type="checkbox" id="showPadelCourt"><i class="swatch" style="background:#65a30d"></i>Padel Court</label>
+<label class="layer"><input type="checkbox" id="showPadelVenue"><i class="swatch" style="background:#be123c"></i>Padel Venue</label>
 <label class="layer"><input type="checkbox" id="showToll"><span class="legend-icon legend-toll"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22h26M6 22l2-8h16l3 8M11 14l2-5h7l3 5M10 22v3M23 22v3"/><path d="M4 8h13M14 5l3 3-3 3"/><circle cx="10" cy="19" r="1"/><circle cx="22" cy="19" r="1"/></svg></span>Gerbang tol (16)</label>
 <label class="layer"><input type="checkbox" id="showCompetitor"><i class="swatch" style="background:#dc2626"></i>Kompetitor Google (63)</label>
 <label class="layer"><input type="checkbox" id="showCompetitorBuffer"><i class="swatch" style="background:#f97316"></i>Buffer kompetitor (1 km)</label>
@@ -189,14 +191,14 @@ let tileErrors=0, tileLoaded=false;
 Object.values(baseLayers).forEach(layer=>{layer.on('tileload',()=>{tileLoaded=true;document.getElementById('mapstatus').classList.remove('show')});layer.on('tileerror',()=>{tileErrors++;if(tileErrors>3&&!tileLoaded){const el=document.getElementById('mapstatus');el.textContent='Basemap gagal dimuat. Periksa koneksi internet atau pilih penyedia basemap lain pada kontrol kanan atas.';el.classList.add('show')}})});
 const groups={
  property:L.featureGroup(),
- tennisCourt:L.featureGroup(),tennisVenue:L.featureGroup(),
- gymCommercial:L.featureGroup(),gymTraining:L.featureGroup(),gymStudio:L.featureGroup(),gymClimbing:L.featureGroup(),gymSports:L.featureGroup(),
+ tennisCourt:L.featureGroup(),tennisVenue:L.featureGroup(),badmintonCourt:L.featureGroup(),
+ gymCommercial:L.featureGroup(),gymTraining:L.featureGroup(),gymCombat:L.featureGroup(),gymStudio:L.featureGroup(),gymClimbing:L.featureGroup(),gymSports:L.featureGroup(),
  padelCourt:L.featureGroup(),padelVenue:L.featureGroup(),
  toll:L.featureGroup(),competitor:L.featureGroup()
 };
-const colors={property:'#2563eb',tennisCourt:'#16a34a',tennisVenue:'#0f766e',gymCommercial:'#9333ea',gymTraining:'#7c3aed',gymStudio:'#a855f7',gymClimbing:'#6d28d9',gymSports:'#8b5cf6',padelCourt:'#ea580c',padelVenue:'#c2410c',toll:'#dc2626',competitor:'#dc2626'};
+const colors={property:'#2563eb',tennisCourt:'#16a34a',tennisVenue:'#0f766e',badmintonCourt:'#0891b2',gymCommercial:'#7c3aed',gymTraining:'#ea580c',gymCombat:'#dc2626',gymStudio:'#db2777',gymClimbing:'#0e7490',gymSports:'#d97706',padelCourt:'#65a30d',padelVenue:'#be123c',toll:'#dc2626',competitor:'#dc2626'};
 const competitorBufferLayer=L.featureGroup();
-const labels={property:'Properti',tennisCourt:'Tennis Court',tennisVenue:'Tennis Venue',gymCommercial:'Commercial Gym',gymTraining:'Specialized Training',gymStudio:'Fitness Studio',gymClimbing:'Climbing Gym',gymSports:'Sports Club / Complex',padelCourt:'Padel Court',padelVenue:'Padel Venue',toll:'Gerbang tol',competitor:'Kompetitor fisioterapi'};
+const labels={property:'Properti',tennisCourt:'Tennis Court',tennisVenue:'Tennis Venue',badmintonCourt:'Badminton',gymCommercial:'Commercial Gym',gymTraining:'Specialized Training',gymCombat:'Combat Gym / Boxing',gymStudio:'Fitness Studio',gymClimbing:'Climbing Gym',gymSports:'Sports Complex / Stadium',padelCourt:'Padel Court',padelVenue:'Padel Venue',toll:'Gerbang tol',competitor:'Kompetitor fisioterapi'};
 const POTENTIAL_PROPERTY_IDS=[9,24,28,29,50];
 const PROPERTY_COLOR_KEY='wmc_bogor_property_marker_colors_v1';
 const PROPERTY_NOTES_KEY='wmc_bogor_property_manual_notes_v1';
@@ -257,8 +259,8 @@ const FACILITY_SVGS={
  padel:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 3c-5 1-8 7-6 13 2 6 8 9 13 7 5-2 7-9 4-15C18 3 14 2 10 3Z"/><path d="M16 21l10 9"/><g><circle cx="8" cy="9" r=".8"/><circle cx="14" cy="7" r=".8"/><circle cx="17" cy="13" r=".8"/><circle cx="9" cy="16" r=".8"/><circle cx="15" cy="18" r=".8"/></g></svg>',
  toll:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22h26M6 22l2-8h16l3 8M11 14l2-5h7l3 5M10 22v3M23 22v3M4 8h13M14 5l3 3-3 3"/><circle cx="10" cy="19" r="1"/><circle cx="22" cy="19" r="1"/></svg>'
 };
-const FACILITY_ICON_URLS={tenis:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/tennis.svg',gym:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/gym.svg',padel:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/padel.svg',toll:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/tollroads.svg'};
-const facilityIcon=(group)=>{const family=group.startsWith('tennis')?'tenis':group.startsWith('gym')?'gym':group.startsWith('padel')?'padel':group;return L.divIcon({className:'facility-marker-wrap',html:`<img class="facility-marker-image" src="${FACILITY_ICON_URLS[family]}" alt="${group}" loading="lazy">`,iconSize:[36,36],iconAnchor:[18,18]})};
+const FACILITY_ICON_URLS={tenis:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/tennis.svg',gym:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/gym.svg',padel:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/padel.svg',badminton:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/badminton.svg',boxing:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/boxing.svg',football:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/football.svg',toll:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/tollroads.svg'};
+const facilityIcon=(group)=>{const family=group==='badmintonCourt'?'badminton':group==='gymCombat'?'boxing':group==='gymSports'?'football':group.startsWith('tennis')?'tenis':group.startsWith('gym')?'gym':group.startsWith('padel')?'padel':group;return L.divIcon({className:'facility-marker-wrap',html:`<img class="facility-marker-image" src="${FACILITY_ICON_URLS[family]}" alt="${group}" loading="lazy">`,iconSize:[36,36],iconAnchor:[18,18]})};
 const allItems=[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function popup(title,fields,url,group,id){
@@ -323,10 +325,11 @@ async function refreshPropertyGallery(section){
 
 function addPoint(group,id,title,lat,lon,fields,url){
  if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
+ if(['tennisCourt','tennisVenue','badmintonCourt','gymCommercial','gymTraining','gymCombat','gymStudio','gymClimbing','gymSports','padelCourt','padelVenue'].includes(group)&&facilityIsDuplicate(title,lat,lon)){duplicateFacilities.push({group,title,lat,lon});return;}
  let marker;
  if(group==='property'){
   marker=L.marker([lat,lon],{icon:propertyIcon(getPropertyColor(id)),riseOnHover:true});
- } else if(group.startsWith('tennis')||group.startsWith('gym')||group.startsWith('padel')||group==='toll'){
+ } else if(group.startsWith('tennis')||group==='badmintonCourt'||group.startsWith('gym')||group.startsWith('padel')||group==='toll'){
   marker=L.marker([lat,lon],{icon:facilityIcon(group),riseOnHover:true});
  } else if(group==='competitor'){
   marker=L.circleMarker([lat,lon],{radius:7,color:'#fff',weight:1.5,fillColor:'#dc2626',fillOpacity:.98});
@@ -346,10 +349,15 @@ DATA.properties.filter(x=>x.lat!==null&&x.lon!==null).forEach(x=>{
 });
 // Klasifikasi turunan untuk tampilan. DATA asli tidak diubah dan tetap tersimpan utuh.
 const facilityReview={tenis:[],gym:[],padel:[]};
+const facilityDedupe=[];
+const duplicateFacilities=[];
+const facilityNameKey=v=>norm(v).replace(/[^a-z0-9]/g,'');
+function facilityIsDuplicate(name,lat,lon){const key=facilityNameKey(name);if(!key||!Number.isFinite(lat)||!Number.isFinite(lon))return false;for(const old of facilityDedupe){if(old.key!==key)continue;const p=Math.PI/180,dLat=(lat-old.lat)*p,dLon=(lon-old.lon)*p,a=Math.sin(dLat/2)**2+Math.cos(old.lat*p)*Math.cos(lat*p)*Math.sin(dLon/2)**2,meters=6371000*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));if(meters<=150)return true;}facilityDedupe.push({key,lat,lon,name});return false;}
 const norm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 function classifyTennis(x){
  const n=norm(x.nama_fasil),k=norm(x.jenis_kate),v=n+' '+k;
- if(/padel|futsal|badminton|basket|table tennis|tennis meja|ptm\\b/.test(v))return null;
+ if(/badminton/.test(v))return 'badmintonCourt';
+ if(/padel|futsal|basket|table tennis|tennis meja|ptm\\b/.test(v))return null;
  if(!/tenis|tennis/.test(n))return null;
  if(/academy|akademi|lesson|kursus|club|centre|center|association/.test(n)||/tennis club/.test(k))return 'tennisVenue';
  if(/court|lapangan/.test(n)||/tennis court/.test(k))return 'tennisCourt';
@@ -360,9 +368,10 @@ function classifyGym(x){
  const n=norm(x.nama_fasil),k=norm(x.jenis_kate),v=n+' '+k;
  if(/store|shop|toko|supplement|vitamin|sporting goods|shoe store|insurance agency/.test(v))return null;
  if(/rock climbing/.test(k)||/climbing gym/.test(n))return 'gymClimbing';
- if(/muay thai|boxing|martial arts|aikido|mma/.test(v))return 'gymTraining';
+ if(/boxing|muay thai|kickboxing|martial arts|aikido|mma|combat/.test(v))return 'gymCombat';
+ if(/badminton/.test(v))return null;
  if(/aerobic|senam|dance studio|dance club|gymnastics|physical fitness program|pilates|studio/.test(v))return 'gymStudio';
- if(/sports club|sports complex/.test(k)||/sport club|sports complex|gor /.test(n))return 'gymSports';
+ if(/sports club|sports complex|stadium|stadion/.test(v)||/sport club|sports complex|stadium|stadion|gor /.test(n))return 'gymSports';
  if(/gym|fitness center|fitness centre/.test(k)||/gym|fitness/.test(n))return 'gymCommercial';
  return null;
 }
@@ -387,11 +396,11 @@ const mappedProps=DATA.properties.filter(x=>x.lat!==null&&x.lon!==null);
 document.getElementById('propN').textContent=mappedProps.length;
 
 // Statistik fasilitas dihitung dari hasil klasifikasi yang ditampilkan.document.getElementById('tollN').textContent=DATA.toll.length;
-const checks={property:'showProperty',tennisCourt:'showTennisCourt',tennisVenue:'showTennisVenue',gymCommercial:'showGymCommercial',gymTraining:'showGymTraining',gymStudio:'showGymStudio',gymClimbing:'showGymClimbing',gymSports:'showGymSports',padelCourt:'showPadelCourt',padelVenue:'showPadelVenue',toll:'showToll',competitor:'showCompetitor'};
+const checks={property:'showProperty',tennisCourt:'showTennisCourt',tennisVenue:'showTennisVenue',badmintonCourt:'showBadmintonCourt',gymCommercial:'showGymCommercial',gymTraining:'showGymTraining',gymCombat:'showGymCombat',gymStudio:'showGymStudio',gymClimbing:'showGymClimbing',gymSports:'showGymSports',padelCourt:'showPadelCourt',padelVenue:'showPadelVenue',toll:'showToll',competitor:'showCompetitor'};
 Object.entries(checks).forEach(([k,id])=>document.getElementById(id).addEventListener('change',e=>{if(e.target.checked)map.addLayer(groups[k]);else map.removeLayer(groups[k]);render()}));
 const countGroup=keys=>keys.reduce((n,k)=>n+groups[k].getLayers().length,0);
-document.getElementById('tenisN').textContent=countGroup(['tennisCourt','tennisVenue']);
-document.getElementById('gymN').textContent=countGroup(['gymCommercial','gymTraining','gymStudio','gymClimbing','gymSports']);
+document.getElementById('tenisN').textContent=countGroup(['tennisCourt','tennisVenue','badmintonCourt']);
+document.getElementById('gymN').textContent=countGroup(['gymCommercial','gymTraining','gymCombat','gymStudio','gymClimbing','gymSports']);
 document.getElementById('padelN').textContent=countGroup(['padelCourt','padelVenue']);
 document.getElementById('showCompetitorBuffer').addEventListener('change',e=>{if(e.target.checked)competitorBufferLayer.addTo(map);else map.removeLayer(competitorBufferLayer)});
 document.getElementById('showRasterOriginal').addEventListener('change',e=>{if(e.target.checked)rasterOriginalLayer.addTo(map);else map.removeLayer(rasterOriginalLayer)});
