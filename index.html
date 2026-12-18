@@ -346,12 +346,12 @@ DATA.properties.filter(x=>x.lat!==null&&x.lon!==null).forEach(x=>{
 });
 // Klasifikasi turunan untuk tampilan. DATA asli tidak diubah dan tetap tersimpan utuh.
 const facilityReview={tenis:[],gym:[],padel:[]};
-const norm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();
+const norm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 function classifyTennis(x){
  const n=norm(x.nama_fasil),k=norm(x.jenis_kate),v=n+' '+k;
  if(/padel|futsal|badminton|basket|table tennis|tennis meja|ptm\\b/.test(v))return null;
  if(!/tenis|tennis/.test(n))return null;
- if(/academy|akademi|lesson|kursus|club|centre|center|association/.test(n))return 'tennisVenue';
+ if(/academy|akademi|lesson|kursus|club|centre|center|association/.test(n)||/tennis club/.test(k))return 'tennisVenue';
  if(/court|lapangan/.test(n)||/tennis court/.test(k))return 'tennisCourt';
  if(/sports club|sports complex/.test(k))return 'tennisVenue';
  return null;
