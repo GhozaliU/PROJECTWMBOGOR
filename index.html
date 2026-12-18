@@ -163,9 +163,12 @@ html, body { height:100%; overflow:hidden !important; }
 <div class="layer-group-title">PADEL</div>
 <label class="layer"><input type="checkbox" id="showPadelCourt"><i class="swatch" style="background:#65a30d"></i>Padel Court</label>
 <label class="layer"><input type="checkbox" id="showPadelVenue"><i class="swatch" style="background:#be123c"></i>Padel Venue</label>
+<div class="layer-group-title">AKSESIBILITAS</div>
 <label class="layer"><input type="checkbox" id="showToll"><span class="legend-icon legend-toll"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22h26M6 22l2-8h16l3 8M11 14l2-5h7l3 5M10 22v3M23 22v3"/><path d="M4 8h13M14 5l3 3-3 3"/><circle cx="10" cy="19" r="1"/><circle cx="22" cy="19" r="1"/></svg></span>Gerbang tol (16)</label>
+<div class="layer-group-title">KOMPETITOR</div>
 <label class="layer"><input type="checkbox" id="showCompetitor"><i class="swatch" style="background:#dc2626"></i>Kompetitor Google (63)</label>
 <label class="layer"><input type="checkbox" id="showCompetitorBuffer"><i class="swatch" style="background:#f97316"></i>Buffer kompetitor (1 km)</label>
+<div class="layer-group-title">ANALISIS POTENSI PROPERTI</div>
 <label class="layer"><input type="checkbox" id="showRasterOriginal"><i class="swatch" style="background:linear-gradient(90deg,#440154,#21918c,#fde725)"></i>Hasil analisis potensial lokasi</label>
 <label class="layer"><input type="checkbox" id="showRasterJalan" checked><i class="swatch" style="background:linear-gradient(90deg,#440154,#21918c,#fde725)"></i>Analisis potensial lokasi sesuai dengan koridor jalan</label>
 
@@ -325,7 +328,7 @@ async function refreshPropertyGallery(section){
 
 function addPoint(group,id,title,lat,lon,fields,url){
  if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
- if(['tennisCourt','tennisVenue','badmintonCourt','gymCommercial','gymTraining','gymCombat','gymStudio','gymClimbing','gymSports','padelCourt','padelVenue'].includes(group)&&facilityIsDuplicate(title,lat,lon)){duplicateFacilities.push({group,title,lat,lon});return;}
+ if(['tennisCourt','tennisVenue','badmintonCourt','gymCommercial','gymTraining','gymCombat','gymStudio','gymClimbing','gymSports','padelCourt','padelVenue'].includes(group)&&facilityIsDuplicate(group,title,lat,lon)){duplicateFacilities.push({group,title,lat,lon});return;}
  let marker;
  if(group==='property'){
   marker=L.marker([lat,lon],{icon:propertyIcon(getPropertyColor(id)),riseOnHover:true});
@@ -352,7 +355,7 @@ const facilityReview={tenis:[],gym:[],padel:[]};
 const facilityDedupe=[];
 const duplicateFacilities=[];
 const facilityNameKey=v=>norm(v).replace(/[^a-z0-9]/g,'');
-function facilityIsDuplicate(name,lat,lon){const key=facilityNameKey(name);if(!key||!Number.isFinite(lat)||!Number.isFinite(lon))return false;for(const old of facilityDedupe){if(old.key!==key)continue;const p=Math.PI/180,dLat=(lat-old.lat)*p,dLon=(lon-old.lon)*p,a=Math.sin(dLat/2)**2+Math.cos(old.lat*p)*Math.cos(lat*p)*Math.sin(dLon/2)**2,meters=6371000*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));if(meters<=150)return true;}facilityDedupe.push({key,lat,lon,name});return false;}
+function facilityIsDuplicate(group,name,lat,lon){if(!Number.isFinite(lat)||!Number.isFinite(lon))return false;for(const old of facilityDedupe){if(old.group!==group)continue;const p=Math.PI/180,dLat=(lat-old.lat)*p,dLon=(lon-old.lon)*p,a=Math.sin(dLat/2)**2+Math.cos(old.lat*p)*Math.cos(lat*p)*Math.sin(dLon/2)**2,meters=6371000*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));if(meters<15)return true;}facilityDedupe.push({group,lat,lon,name});return false;}
 const norm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 function classifyTennis(x){
  const n=norm(x.nama_fasil),k=norm(x.jenis_kate),v=n+' '+k;
