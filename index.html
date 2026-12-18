@@ -82,7 +82,7 @@ html,body{background:var(--wm-bg);color:var(--wm-ink)}
 .legend-property-marker{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:15px solid #2563eb;display:inline-block;flex:0 0 16px;filter:drop-shadow(0 1px 1px #17203355)}
 .legend-property-marker.potential{border-bottom-color:#16a34a}
 .layer.legend-static{padding-left:26px;margin-top:-2px;color:#475569}
-.facility-marker-wrap{background:transparent;border:0}.facility-marker-image{width:32px;height:32px;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px rgba(15,23,42,.22))}
+.facility-marker-wrap{background:transparent;border:0}.facility-marker-image{width:32px;height:32px;display:block;background-color:var(--facility-color);-webkit-mask-image:var(--facility-mask);mask-image:var(--facility-mask);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;filter:drop-shadow(0 1px 2px rgba(15,23,42,.22))}
 
 
 
@@ -260,7 +260,7 @@ const FACILITY_SVGS={
  toll:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22h26M6 22l2-8h16l3 8M11 14l2-5h7l3 5M10 22v3M23 22v3M4 8h13M14 5l3 3-3 3"/><circle cx="10" cy="19" r="1"/><circle cx="22" cy="19" r="1"/></svg>'
 };
 const FACILITY_ICON_URLS={tenis:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/tennis.svg',gym:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/gym.svg',padel:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/padel.svg',badminton:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/badminton.svg',boxing:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/boxing.svg',football:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/football.svg',toll:'https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/assets/icons/tollroads.svg'};
-const facilityIcon=(group)=>{const family=group==='badmintonCourt'?'badminton':group==='gymCombat'?'boxing':group==='gymSports'?'football':group.startsWith('tennis')?'tenis':group.startsWith('gym')?'gym':group.startsWith('padel')?'padel':group;return L.divIcon({className:'facility-marker-wrap',html:`<img class="facility-marker-image" src="${FACILITY_ICON_URLS[family]}" alt="${group}" loading="lazy">`,iconSize:[36,36],iconAnchor:[18,18]})};
+const facilityIcon=(group)=>{const family=group==='badmintonCourt'?'badminton':group==='gymCombat'?'boxing':group==='gymSports'?'football':group.startsWith('tennis')?'tenis':group.startsWith('gym')?'gym':group.startsWith('padel')?'padel':group;const color=colors[group]||'#64748b';return L.divIcon({className:'facility-marker-wrap',html:`<span class="facility-marker-image" role="img" aria-label="${group}" style="--facility-color:${color};--facility-mask:url('${FACILITY_ICON_URLS[family]}')"></span>`,iconSize:[36,36],iconAnchor:[18,18]})};
 const allItems=[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function popup(title,fields,url,group,id){
