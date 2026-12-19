@@ -308,6 +308,7 @@ const REPO_PROPERTY_PHOTOS = {
   "48": ["https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/48.jpg"],
   "49": ["https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/JPEG_20261216133921275.jpg"],
   "50": ["https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/JPEG_20261216134018632.jpg"]
+  "51": ["https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/51.jpeg","https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/51%20(2).jpeg","https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/51%20(3).jpeg","https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/51%20(4).jpeg"],
 };
 function openPhotoDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(PHOTO_DB,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(PHOTO_STORE)){const store=db.createObjectStore(PHOTO_STORE,{keyPath:'key'});store.createIndex('propertyId','propertyId',{unique:false})}};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function getPropertyPhotos(id){const db=await openPhotoDB();return new Promise((resolve,reject)=>{const tx=db.transaction(PHOTO_STORE,'readonly'),req=tx.objectStore(PHOTO_STORE).index('propertyId').getAll(String(id));req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close()})}
@@ -331,7 +332,7 @@ function addPoint(group,id,title,lat,lon,fields,url){
  if(['tennisCourt','tennisVenue','badmintonCourt','gymCommercial','gymTraining','gymCombat','gymStudio','gymClimbing','gymSports','padelCourt','padelVenue'].includes(group)&&facilityIsDuplicate(group,title,lat,lon)){duplicateFacilities.push({group,title,lat,lon});return;}
  let marker;
  if(group==='property'){
-  marker=L.marker([lat,lon],{icon:propertyIcon(getPropertyColor(id)),riseOnHover:true});
+  marker=L.marker([lat,lon],{icon:propertyIcon(Number(id)===51?'#dc2626':getPropertyColor(id)),riseOnHover:true});
  } else if(group.startsWith('tennis')||group==='badmintonCourt'||group.startsWith('gym')||group.startsWith('padel')||group==='toll'){
   marker=L.marker([lat,lon],{icon:facilityIcon(group),riseOnHover:true});
  } else if(group==='competitor'){
