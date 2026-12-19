@@ -307,7 +307,7 @@ const REPO_PROPERTY_PHOTOS = {
   "41": ["https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/41.jpg"],
   "48": ["https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/48.jpg"],
   "49": ["https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/JPEG_20261216133921275.jpg"],
-  "50": ["https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/JPEG_20261216134018632.jpg"]
+  "50": ["https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/JPEG_20261216134018632.jpg"],
   "51": ["https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/51.jpeg","https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/51%20(2).jpeg","https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/51%20(3).jpeg","https://raw.githubusercontent.com/GhozaliU/PROJECTWMBOGOR/main/Images/51%20(4).jpeg"],
 };
 function openPhotoDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(PHOTO_DB,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(PHOTO_STORE)){const store=db.createObjectStore(PHOTO_STORE,{keyPath:'key'});store.createIndex('propertyId','propertyId',{unique:false})}};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
